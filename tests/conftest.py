@@ -50,6 +50,7 @@ def test_settings(tmp_path: Path) -> ForgeSettings:
         forgeai_judge_provider="mock",
         forgeai_judge_model="deterministic-mock-v1",
         forgeai_embedding_backend="tfidf",
+        forgeai_vector_store="numpy",
         forgeai_workspace_dir=ws,
         forgeai_db_path=ws / "forgeai.db",
     )

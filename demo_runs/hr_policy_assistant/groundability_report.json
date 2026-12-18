@@ -1,17 +1,8 @@
 {
   "project_id": "hr_policy_assistant",
   "brief": "Build an assistant for shore staff that answers questions about HR policies, employee leave, attendance, reimbursements, and benefits. It must use only the supplied company HR documents and refuse unsupported HR questions.",
-  "overall_groundability_score": 0.6,
+  "overall_groundability_score": 0.875,
   "topics": [
-    {
-      "topic": "questions about HR policies",
-      "status": "unsupported",
-      "supporting_documents": [],
-      "evidence_refs": [],
-      "gap_description": "No verified passages in the uploaded documents support 'questions about HR policies'.",
-      "rationale": "Insufficient grounding (term match 0%, top retrieval score 0.42).",
-      "support_score": 0.265
-    },
     {
       "topic": "employee leave",
       "status": "supported",
@@ -99,12 +90,23 @@
     },
     {
       "topic": "benefits",
-      "status": "unsupported",
-      "supporting_documents": [],
-      "evidence_refs": [],
-      "gap_description": "No verified passages in the uploaded documents support 'benefits'.",
-      "rationale": "Insufficient grounding (term match 0%, top retrieval score 0.00).",
-      "support_score": 0.0
+      "status": "partially_supported",
+      "supporting_documents": [
+        "shore_employee_benefits_guide.md"
+      ],
+      "evidence_refs": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0001",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Annual Wellness Stipend",
+          "excerpt": "Employees receive a $600 USD annual wellness stipend reimbursable for gym memberships, fitness equipment, or mental-health coaching apps.",
+          "score": 0.0
+        }
+      ],
+      "gap_description": "Related passages exist but lack complete specification.",
+      "rationale": "Partial coverage (term match 100%, retrieval score 0.00).",
+      "support_score": 0.55
     }
   ],
   "supported_topics": [
@@ -112,18 +114,14 @@
     "attendance",
     "reimbursements"
   ],
-  "partially_supported_topics": [],
-  "unsupported_topics": [
-    "questions about HR policies",
+  "partially_supported_topics": [
     "benefits"
   ],
+  "unsupported_topics": [],
   "recommended_refusal_boundaries": [
-    "Refuse questions asking about 'questions about HR policies' because the supplied documents contain no supporting evidence.",
-    "Refuse questions asking about 'benefits' because the supplied documents contain no supporting evidence.",
     "Refuse any request whose factual claims are absent from the supplied documents."
   ],
   "warnings": [
-    "Unsupported topic detected: 'questions about HR policies'. Added refusal boundary.",
-    "Unsupported topic detected: 'benefits'. Added refusal boundary."
+    "Partial gap for 'benefits': Related passages exist but lack complete specification."
   ]
 }

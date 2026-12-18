@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 import uuid
 from typing import Callable
 
@@ -35,6 +36,9 @@ class EvaluationRunner:
             if progress_callback:
                 progress_callback(idx, total, case.id)
             agent_resp = runtime.ask(case.question)
+            # Pace requests only for real (rate-limited) providers; mock runs stay fast.
+            if not getattr(runtime.provider, "is_mock", False):
+                time.sleep(2.0)
             check_order = idx <= 3 and case.category in {"answerable", "multi_document"}
             judged = self.judge.evaluate_case(
                 case=case,

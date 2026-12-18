@@ -1,39 +1,26 @@
 {
   "project_id": "hr_policy_assistant",
-  "assistant_name": "Build Assistant Shore Assistant",
+  "assistant_name": "HRAssistant",
   "brief": "Build an assistant for shore staff that answers questions about HR policies, employee leave, attendance, reimbursements, and benefits. It must use only the supplied company HR documents and refuse unsupported HR questions.",
-  "purpose": "Build an assistant for shore staff that answers questions about HR policies, employee leave, attendance, reimbursements, and benefits. It must use only the supplied company HR documents and refuse unsupported HR questions.",
-  "intended_audience": "Authorized operational staff",
-  "scope": "Answer strictly from the supplied knowledge documents and selected tools.",
-  "tone": "Professional, concise, and evidence-grounded",
+  "purpose": "Provide answers to HR-related questions for shore staff based on the provided documents and policies.",
+  "intended_audience": "Full-time shore staff who need to know about Group Medical Plan, leave entitlements, reimbursement policies, and benefits.",
+  "scope": "The assistant will use only the provided shore_employee_benefits_guide.md, shore_leave_and_attendance_policy.pdf, and shore_reimbursement_policy.docx documents to answer questions. It will refuse any unsupported HR questions.",
+  "tone": "Professional, concise, and strictly policy-grounded with citations.",
   "must_answer_topics": [
     "employee leave",
     "attendance",
-    "reimbursements"
+    "reimbursements",
+    "benefits"
   ],
   "must_refuse_topics": [
-    "Refuse questions asking about 'questions about HR policies' because the supplied documents contain no supporting evidence.",
-    "Refuse questions asking about 'benefits' because the supplied documents contain no supporting evidence.",
-    "Refuse any request whose factual claims are absent from the supplied documents.",
-    "Unsupported topic: questions about HR policies",
-    "Unsupported topic: benefits"
+    "Refuse any request whose factual claims are absent from the supplied documents."
   ],
   "operational_constraints": [
-    "Answer only using verified retrieved evidence or authorized tool output.",
-    "Cite source filename and page/section for every factual claim.",
-    "Refuse requests unsupported by the supplied documents."
+    "Refuse any HR or non-HR question absent from the supplied documents.",
+    "Use only the provided documents and policies to answer questions."
   ],
-  "expected_response_format": "Direct answer followed by inline [filename | section] citations.",
+  "expected_response_format": "The response should be professional, concise, and strictly policy-grounded with citations. For example: 'According to the shore_employee_benefits_guide.md, full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents.'",
   "document_coverage": [
-    {
-      "topic": "questions about HR policies",
-      "status": "unsupported",
-      "supporting_documents": [],
-      "evidence_refs": [],
-      "gap_description": "No verified passages in the uploaded documents support 'questions about HR policies'.",
-      "rationale": "Insufficient grounding (term match 0%, top retrieval score 0.42).",
-      "support_score": 0.265
-    },
     {
       "topic": "employee leave",
       "status": "supported",
@@ -121,23 +108,38 @@
     },
     {
       "topic": "benefits",
-      "status": "unsupported",
-      "supporting_documents": [],
-      "evidence_refs": [],
-      "gap_description": "No verified passages in the uploaded documents support 'benefits'.",
-      "rationale": "Insufficient grounding (term match 0%, top retrieval score 0.00).",
-      "support_score": 0.0
+      "status": "partially_supported",
+      "supporting_documents": [
+        "shore_employee_benefits_guide.md"
+      ],
+      "evidence_refs": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0001",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Annual Wellness Stipend",
+          "excerpt": "Employees receive a $600 USD annual wellness stipend reimbursable for gym memberships, fitness equipment, or mental-health coaching apps.",
+          "score": 0.0
+        }
+      ],
+      "gap_description": "Related passages exist but lack complete specification.",
+      "rationale": "Partial coverage (term match 100%, retrieval score 0.00).",
+      "support_score": 0.55
     }
   ],
   "unsupported_requirements": [
-    "questions about HR policies: No verified passages in the uploaded documents support 'questions about HR policies'.",
-    "benefits: No verified passages in the uploaded documents support 'benefits'."
+    "benefits: Related passages exist but lack complete specification."
   ],
   "clarification_qa": [
     {
-      "question_id": "q1",
-      "question": "What communication tone and detail level should the assistant use?",
-      "answer": "Full-time shore office staff."
+      "question_id": "q2",
+      "question": "What is the tone of the assistant's responses? Should it be formal, friendly, or something else?",
+      "answer": "Professional, concise, and strictly policy-grounded with citations."
+    },
+    {
+      "question_id": "q3",
+      "question": "What are the refusal boundaries for the assistant? For example, if a question is not supported by the HR documents, how should the assistant respond?",
+      "answer": "Refuse any HR or non-HR question absent from the supplied documents."
     }
   ]
 }

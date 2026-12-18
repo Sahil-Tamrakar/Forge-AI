@@ -1,0 +1,1 @@
+Build an assistant for shore staff that answers questions about HR policies, employee leave, attendance, reimbursements, and benefits. It must use only the supplied company HR documents and refuse unsupported HR questions.

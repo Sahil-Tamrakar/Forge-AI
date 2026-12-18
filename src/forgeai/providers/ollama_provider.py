@@ -40,12 +40,24 @@ class OllamaProvider(LLMProvider):
         self,
         messages: list[dict[str, str]],
         temperature: float = 0.2,
-        max_tokens: int = 1800,
+        max_tokens: int = 700,
         json_mode: bool = False,
     ) -> LLMResponse:
+        # Qwen3 models reason by default; disable thinking so the final answer is
+        # emitted in `content` within the token budget. `/no_think` is the
+        # documented Qwen3 switch and is ignored by other models.
+        prepared_messages = [dict(m) for m in messages]
+        if "qwen3" in self.model_name.lower() and prepared_messages:
+            for msg in reversed(prepared_messages):
+                if msg.get("role") == "user":
+                    content = str(msg.get("content", ""))
+                    if "/no_think" not in content:
+                        msg["content"] = content + " /no_think"
+                    break
+
         payload: dict[str, object] = {
             "model": self.model_name,
-            "messages": messages,
+            "messages": prepared_messages,
             "stream": False,
             "options": {
                 "temperature": temperature,
@@ -62,11 +74,19 @@ class OllamaProvider(LLMProvider):
                     resp = client.post(f"{self.base_url}/api/chat", json=payload)
                     resp.raise_for_status()
                     data = resp.json()
-                    content = data.get("message", {}).get("content", "")
+                    msg = data.get("message", {}) or {}
+                    content = msg.get("content", "") or ""
+                    if not content.strip() and isinstance(msg.get("thinking"), str):
+                        content = msg["thinking"]
+                    # Qwen3 may emit its reasoning before a closing </think> tag.
+                    if "</think>" in content:
+                        content = content.split("</think>", 1)[1].lstrip()
                     usage = {
                         "prompt_tokens": int(data.get("prompt_eval_count", 0) or 0),
                         "completion_tokens": int(data.get("eval_count", 0) or 0),
                     }
+                    usage["total_tokens"] = usage["prompt_tokens"] + usage["completion_tokens"]
+                    self.record_usage(usage)
                     return LLMResponse(
                         content=content,
                         model=self.model_name,

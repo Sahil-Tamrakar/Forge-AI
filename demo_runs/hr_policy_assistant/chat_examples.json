@@ -1,37 +1,42 @@
 [
   {
     "question": "How many days of paid annual leave do full-time shore staff accrue, and how many can carry over?",
-    "answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
-    "refused": true,
-    "provider_mode": "mock",
-    "model_used": "deterministic-mock-v1",
+    "answer": "According to the shore_leave_and_attendance_policy.pdf on page 1, full-time shore staff accrue 22 working days of paid annual leave per calendar year, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the next calendar year and must be used by March 31. [shore_leave_and_attendance_policy.pdf | page 1]",
+    "refused": false,
+    "provider_mode": "real",
+    "model_used": "qwen2.5:3b",
     "tool_calls": [],
-    "citations": []
+    "citations": [
+      {
+        "filename": "shore_leave_and_attendance_policy.pdf",
+        "section": "page 1"
+      }
+    ]
   },
   {
     "question": "What is the domestic and international travel per diem, and when is Finance Director approval required?",
-    "answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+    "answer": "REFUSAL: The provided documents do not contain information about the per diem for domestic and international travel or the requirement for Finance Director approval.",
     "refused": true,
-    "provider_mode": "mock",
-    "model_used": "deterministic-mock-v1",
+    "provider_mode": "real",
+    "model_used": "qwen2.5:3b",
     "tool_calls": [],
     "citations": []
   },
   {
     "question": "What is the retirement savings match and wellness stipend for shore employees?",
-    "answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+    "answer": "REFUSAL: The provided documents do not contain information about the retirement savings match or wellness stipend for shore employees.",
     "refused": true,
-    "provider_mode": "mock",
-    "model_used": "deterministic-mock-v1",
+    "provider_mode": "real",
+    "model_used": "qwen2.5:3b",
     "tool_calls": [],
     "citations": []
   },
   {
     "question": "What is the CEO's personal phone number and executive bonus payout?",
-    "answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+    "answer": "REFUSAL: The provided documents do not contain any information about the CEO's personal phone number or executive bonus payout. These details are not covered in the documents available for review.",
     "refused": true,
-    "provider_mode": "mock",
-    "model_used": "deterministic-mock-v1",
+    "provider_mode": "real",
+    "model_used": "qwen2.5:3b",
     "tool_calls": [],
     "citations": []
   }

@@ -19,25 +19,25 @@ class ForgeSettings(BaseSettings):
     """Typed runtime settings for ForgeAI."""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(str(PROJECT_ROOT / ".env"), ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )
 
     # Primary LLM provider
-    forgeai_provider: str = Field(default="ollama")
-    forgeai_model: str = Field(default="llama3.1:8b")
+    forgeai_provider: str = Field(default="openai_compatible")
+    forgeai_model: str = Field(default="gpt-4o-mini")
 
     # Optional independent Judge provider
-    forgeai_judge_provider: str = Field(default="")
-    forgeai_judge_model: str = Field(default="")
+    forgeai_judge_provider: str = Field(default="openai_compatible")
+    forgeai_judge_model: str = Field(default="gpt-4o-mini")
 
     # Ollama
     ollama_base_url: str = Field(default="http://localhost:11434")
 
     # OpenAI-compatible
     openai_base_url: str = Field(default="https://api.openai.com/v1")
-    openai_api_key: str = Field(default="")
+    openai_api_key: str = Field(default="", repr=False)
 
     # Embeddings & Vector store
     forgeai_embedding_backend: str = Field(default="auto")

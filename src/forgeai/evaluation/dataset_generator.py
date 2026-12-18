@@ -82,7 +82,7 @@ class EvaluationDatasetGenerator:
                     {"role": "user", "content": user_msg},
                 ],
                 temperature=0.2,
-                max_tokens=3000,
+                max_tokens=900,
             )
             if isinstance(resp, dict) and isinstance(resp.get("cases"), list):
                 raw_cases = resp["cases"]

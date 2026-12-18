@@ -51,7 +51,8 @@ def run_demo(
     pipeline = ForgePipeline(settings=settings)
 
     repro_cmd = (
-        f"python scripts/run_demos.py --provider ollama --model llama3.1:8b --judge-model qwen2.5:7b"
+        f"python scripts/run_demos.py --provider {provider_name} --model {model_name}"
+        + (f" --judge-model {judge_model}" if judge_model else "")
     )
     design, cases, meta, opt = pipeline.run_full_pipeline(
         brief=brief,

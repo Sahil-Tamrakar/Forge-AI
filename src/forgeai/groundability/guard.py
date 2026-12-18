@@ -18,6 +18,12 @@ _STOPWORDS = {
     "assistant", "policies", "policy", "rules", "information", "details", "using",
     "supplied", "documents", "staff", "help", "helps", "find", "check", "answer",
     "answers", "explains", "explain", "must", "should", "refuse", "unrelated",
+    # Capability/action verbs describe what the assistant does, not document topics;
+    # counting them as missing facts creates bogus refusal boundaries.
+    "calculate", "compute", "compare", "locate", "search", "lookup", "look", "list",
+    "show", "summarize", "determine", "identify", "retrieve", "provide", "give",
+    "get", "use", "using", "perform", "support", "supports", "handle", "handles",
+    "estimate",
 }
 
 
@@ -51,34 +57,56 @@ class GroundabilityGuard:
         refusal_boundaries: list[str] = []
         warnings: list[str] = []
 
+        # Full indexed corpus, used for lexical verification. Relying only on the
+        # top-k probe retrieval misses valid evidence for broad topics (e.g. "benefits"
+        # appears only in the document filename/title and may not rank in top-k).
+        all_chunks = list(getattr(retrieval_engine, "_chunks", []))
+        all_chunk_texts = [
+            f"{c.filename} {c.page_or_section} {c.text}".lower() for c in all_chunks
+        ]
+        full_corpus_text = " ".join(all_chunk_texts)
+
         for topic in topics:
             topic_clean = topic.strip()
             if not topic_clean:
                 continue
             terms = _meaningful_terms(topic_clean)
+            # Ignore vacuous phrases (e.g. "questions about HR policies") that have
+            # no meaningful lexical terms; marking them unsupported creates bogus
+            # refusal boundaries.
+            if not terms:
+                continue
             hits: list[EvidenceRef] = retrieval_engine.retrieve(topic_clean, probe_config)
 
             # Verify genuine lexical/factual presence rather than superficial vector similarity
             best_score = max((h.score for h in hits), default=0.0)
-            combined_hit_text = " ".join(
+            combined_hit_text = full_corpus_text or " ".join(
                 f"{h.filename} {h.page_or_section} {h.excerpt}".lower() for h in hits
             )
             term_hits = [t for t in terms if t in combined_hit_text]
             term_ratio = len(term_hits) / max(1, len(terms))
 
-            # Also require at least one chunk (text or header/filename) with direct term match
+            # Require at least one chunk (text or header/filename) with direct term match
             per_chunk_match = max(
                 (
-                    sum(
-                        1
-                        for t in terms
-                        if t in f"{h.filename} {h.page_or_section} {h.excerpt}".lower()
-                    )
-                    / max(1, len(terms))
-                    for h in hits
+                    sum(1 for t in terms if t in chunk_text) / max(1, len(terms))
+                    for chunk_text in all_chunk_texts
                 ),
                 default=0.0,
             )
+            if per_chunk_match == 0.0:
+                per_chunk_match = max(
+                    (
+                        sum(
+                            1
+                            for t in terms
+                            if t in f"{h.filename} {h.page_or_section} {h.excerpt}".lower()
+                        )
+                        / max(1, len(terms))
+                        for h in hits
+                    ),
+                    default=0.0,
+                )
 
             support_score = round(0.55 * per_chunk_match + 0.45 * min(1.0, best_score * 1.4), 3)
 

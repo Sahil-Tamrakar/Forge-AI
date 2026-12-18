@@ -1,9 +1,9 @@
 {
   "project_id": "hr_policy_assistant",
-  "dataset_sha256": "6781f60335fe22b03cf3d0f1094203434de8aac5e80c05463257d298974a84c4",
-  "total_cases": 21,
+  "dataset_sha256": "39b5972685c8c7c06a1001842fad3529c4625e624240623d3676c60de1120b05",
+  "total_cases": 20,
   "category_counts": {
-    "answerable": 9,
+    "answerable": 8,
     "out_of_scope": 5,
     "ambiguous": 3,
     "multi_document": 4
@@ -13,10 +13,10 @@
     "shore_leave_and_attendance_policy.pdf",
     "shore_reimbursement_policy.docx"
   ],
-  "generation_model": "deterministic-mock-v1",
-  "generation_mode": "mock",
+  "generation_model": "qwen2.5:3b",
+  "generation_mode": "real",
   "prompt_files_used": [
     "evaluation_generation/generate_eval_cases.md"
   ],
-  "created_at": "2026-12-18T07:03:24.539720+00:00"
+  "created_at": "2026-12-18T11:41:07.926809+00:00"
 }

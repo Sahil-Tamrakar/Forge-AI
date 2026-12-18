@@ -54,6 +54,7 @@ def test_full_pipeline_end_to_end_on_unseen_corpus(
         sample_docs_dir,
         DeterministicMockProvider(),
         embedding_backend_pref="tfidf",
+        use_chroma=False,
     )
     ans = rt.ask("What is the stock and price of PX-200 Bilge Pump?")
     assert not ans.refused

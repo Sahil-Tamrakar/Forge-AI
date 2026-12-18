@@ -1,18 +1,18 @@
 {
   "project_id": "ship_spares_procurement",
-  "run_id": "run_1dd10bc6",
-  "provider_mode": "mock",
-  "agent_model": "deterministic-mock-v1",
-  "judge_model": "deterministic-mock-v1",
+  "run_id": "run_b88cba4e",
+  "provider_mode": "real",
+  "agent_model": "qwen2.5:3b",
+  "judge_model": "qwen2.5:3b",
   "same_model_for_agent_and_judge": true,
   "embedding_backend": "tfidf_svd_offline",
-  "dataset_sha256": "af76d87aa6215f6bfd649fa27d8b24cfc5998c692ab66825d8c1d9d22a8d8551",
-  "total_cases": 21,
-  "total_iterations": 3,
-  "baseline_score": 0.8494,
-  "final_score": 0.9038,
-  "score_improvement": 0.0544,
-  "reproduce_command": "python scripts/run_demos.py --provider ollama --model llama3.1:8b --judge-model qwen2.5:7b",
+  "dataset_sha256": "9022ea0b7e3c68ff7f5564d8aa9fe4eda7ac2a4e4edf4e67e94220f22b5d8dd3",
+  "total_cases": 20,
+  "total_iterations": 1,
+  "baseline_score": 0.6024,
+  "final_score": 0.6024,
+  "score_improvement": 0.0,
+  "reproduce_command": "python scripts/run_demos.py --provider ollama --model qwen2.5:3b --judge-model qwen2.5:3b",
   "artifacts": {
     "requirements_json": "requirements.json",
     "requirements_md": "requirements.md",
@@ -30,7 +30,7 @@
   "metadata": {
     "stopped_reason": "hard_limit_3_iterations_reached",
     "dataset_sha256_verified": true,
-    "best_agent_version": 3
+    "best_agent_version": 1
   },
-  "created_at": "2026-12-18T07:03:33.002864+00:00"
+  "created_at": "2026-12-18T11:56:31.342811+00:00"
 }

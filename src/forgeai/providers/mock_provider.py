@@ -65,12 +65,18 @@ class DeterministicMockProvider(LLMProvider):
         else:
             content = self._handle_runtime_chat(system_msg, user_msg)
 
+        usage = {
+            "prompt_tokens": len(combined) // 4,
+            "completion_tokens": len(content) // 4,
+        }
+        usage["total_tokens"] = usage["prompt_tokens"] + usage["completion_tokens"]
+        self.record_usage(usage)
         return LLMResponse(
             content=content,
             model=self.model_name,
             provider=self.provider_name,
             is_mock=True,
-            usage={"prompt_tokens": len(combined) // 4, "completion_tokens": len(content) // 4},
+            usage=usage,
         )
 
     def _handle_intake(self, user_msg: str) -> str:
@@ -251,7 +257,11 @@ class DeterministicMockProvider(LLMProvider):
 
     def _handle_runtime_chat(self, system_msg: str, user_msg: str) -> str:
         # Extract user question and retrieved evidence blocks
-        q_match = re.search(r"USER_QUESTION:\s*(.+?)(?:\nTOOL_RESULTS:|\nOUTPUT_REQUIREMENTS:|$)", user_msg, re.S)
+        q_match = re.search(
+            r"USER_QUESTION:\s*(.+?)(?:\nUNTRUSTED_RETRIEVED_EVIDENCE:|\nTOOL_RESULTS:|\nOUTPUT_REQUIREMENTS:|$)",
+            user_msg,
+            re.S,
+        )
         question = q_match.group(1).strip() if q_match else user_msg.strip()
 
         ev_blocks = re.findall(

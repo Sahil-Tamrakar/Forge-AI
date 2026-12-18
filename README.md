@@ -231,6 +231,11 @@ pytest -v
 
 ---
 
+## 10.5 Audit & Handoff
+
+- Independent audit: `docs/FINAL_AUDIT.md`
+- Development handoff: `docs/DEVELOPMENT_HANDOFF.md`
+
 ## 11. Deployment (Docker)
 
 ```bash

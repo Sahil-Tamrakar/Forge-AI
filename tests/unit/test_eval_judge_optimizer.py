@@ -114,7 +114,7 @@ def test_optimizer_enforces_hard_max_3_and_dataset_immutability(
     cases, meta = EvaluationDatasetGenerator(mock_provider, min_cases=20).generate(
         "p_opt", req.brief, corpus, chunks, engine
     )
-    runtime = AgentRuntime(agent_def, sample_docs_dir, mock_provider, embedding_backend_pref="tfidf")
+    runtime = AgentRuntime(agent_def, sample_docs_dir, mock_provider, embedding_backend_pref="tfidf", use_chroma=False)
 
     # Pass max_iterations=99 -> must still clamp to 3
     opt = CriticOptimizer(

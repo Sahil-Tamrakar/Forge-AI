@@ -99,7 +99,7 @@ class ForgePipeline:
             collection_name=f"{project_id}_grounding",
             persist_dir=pdir / "chroma_grounding",
             embedding_backend=emb,
-            use_chroma=True,
+            use_chroma=(self.settings.forgeai_vector_store == "chromadb"),
         )
         engine.index_chunks(chunks)
 
@@ -214,6 +214,7 @@ class ForgePipeline:
             provider=self.agent_provider,
             persist_index_dir=design.project_dir / "chroma_runtime",
             embedding_backend_pref=self.settings.forgeai_embedding_backend,
+            use_chroma=(self.settings.forgeai_vector_store == "chromadb"),
         )
         judge = AutomatedJudge(provider=self.judge_provider)
         eval_runner = EvaluationRunner(judge=judge)

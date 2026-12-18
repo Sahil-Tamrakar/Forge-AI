@@ -64,12 +64,45 @@ class LLMProvider(ABC):
     model_name: str
     is_mock: bool = False
 
+    def _ensure_usage_state(self) -> dict[str, int]:
+        if not hasattr(self, "_usage_totals"):
+            self._usage_totals = {
+                "requests": 0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0,
+            }
+        return self._usage_totals
+
+    def record_usage(self, usage: dict[str, int] | None) -> None:
+        totals = self._ensure_usage_state()
+        totals["requests"] += 1
+        if not usage:
+            return
+        pt = int(usage.get("prompt_tokens", 0) or 0)
+        ct = int(usage.get("completion_tokens", 0) or 0)
+        tt = int(usage.get("total_tokens", pt + ct) or (pt + ct))
+        totals["prompt_tokens"] += pt
+        totals["completion_tokens"] += ct
+        totals["total_tokens"] += tt
+
+    def get_usage_summary(self) -> dict[str, int]:
+        return dict(self._ensure_usage_state())
+
+    def reset_usage(self) -> None:
+        self._usage_totals = {
+            "requests": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+        }
+
     @abstractmethod
     def generate(
         self,
         messages: list[dict[str, str]],
         temperature: float = 0.2,
-        max_tokens: int = 1800,
+        max_tokens: int = 700,
         json_mode: bool = False,
     ) -> LLMResponse:
         """Generate a completion for chat messages."""
@@ -78,7 +111,7 @@ class LLMProvider(ABC):
         self,
         messages: list[dict[str, str]],
         temperature: float = 0.1,
-        max_tokens: int = 2200,
+        max_tokens: int = 900,
     ) -> Any:
         """Generate and parse structured JSON, retrying once with repair prompt on parse error."""
         response = self.generate(

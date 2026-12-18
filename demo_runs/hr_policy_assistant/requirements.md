@@ -1,11 +1,11 @@
-# Requirements Specification — Build Assistant Shore Assistant
+# Requirements Specification — HRAssistant
 
 - **Project ID:** `hr_policy_assistant`
-- **Purpose:** Build an assistant for shore staff that answers questions about HR policies, employee leave, attendance, reimbursements, and benefits. It must use only the supplied company HR documents and refuse unsupported HR questions.
-- **Intended Audience:** Authorized operational staff
-- **Scope:** Answer strictly from the supplied knowledge documents and selected tools.
-- **Tone:** Professional, concise, and evidence-grounded
-- **Expected Response Format:** Direct answer followed by inline [filename | section] citations.
+- **Purpose:** Provide answers to HR-related questions for shore staff based on the provided documents and policies.
+- **Intended Audience:** Full-time shore staff who need to know about Group Medical Plan, leave entitlements, reimbursement policies, and benefits.
+- **Scope:** The assistant will use only the provided shore_employee_benefits_guide.md, shore_leave_and_attendance_policy.pdf, and shore_reimbursement_policy.docx documents to answer questions. It will refuse any unsupported HR questions.
+- **Tone:** Professional, concise, and strictly policy-grounded with citations.
+- **Expected Response Format:** The response should be professional, concise, and strictly policy-grounded with citations. For example: 'According to the shore_employee_benefits_guide.md, full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents.'
 
 ## Original Brief
 Build an assistant for shore staff that answers questions about HR policies, employee leave, attendance, reimbursements, and benefits. It must use only the supplied company HR documents and refuse unsupported HR questions.
@@ -14,32 +14,27 @@ Build an assistant for shore staff that answers questions about HR policies, emp
 - employee leave
 - attendance
 - reimbursements
+- benefits
 
 ## Must-Refuse Topics & Boundaries
-- Refuse questions asking about 'questions about HR policies' because the supplied documents contain no supporting evidence.
-- Refuse questions asking about 'benefits' because the supplied documents contain no supporting evidence.
 - Refuse any request whose factual claims are absent from the supplied documents.
-- Unsupported topic: questions about HR policies
-- Unsupported topic: benefits
 
 ## Operational Constraints
-- Answer only using verified retrieved evidence or authorized tool output.
-- Cite source filename and page/section for every factual claim.
-- Refuse requests unsupported by the supplied documents.
+- Refuse any HR or non-HR question absent from the supplied documents.
+- Use only the provided documents and policies to answer questions.
 
 ## Document Coverage & Groundability
-- **questions about HR policies** — `unsupported` (docs: None; score: 0.27)
-  - Gap: No verified passages in the uploaded documents support 'questions about HR policies'.
 - **employee leave** — `supported` (docs: shore_employee_benefits_guide.md, shore_leave_and_attendance_policy.pdf; score: 0.85)
 - **attendance** — `supported` (docs: shore_leave_and_attendance_policy.pdf; score: 0.91)
 - **reimbursements** — `supported` (docs: shore_reimbursement_policy.docx; score: 0.84)
-- **benefits** — `unsupported` (docs: None; score: 0.00)
-  - Gap: No verified passages in the uploaded documents support 'benefits'.
+- **benefits** — `partially_supported` (docs: shore_employee_benefits_guide.md; score: 0.55)
+  - Gap: Related passages exist but lack complete specification.
 
 ## Unsupported or Partial Knowledge Gaps
-- questions about HR policies: No verified passages in the uploaded documents support 'questions about HR policies'.
-- benefits: No verified passages in the uploaded documents support 'benefits'.
+- benefits: Related passages exist but lack complete specification.
 
 ## Clarification Interview Q&A
-- **Q (q1):** What communication tone and detail level should the assistant use?
-  - **A:** Full-time shore office staff.
+- **Q (q2):** What is the tone of the assistant's responses? Should it be formal, friendly, or something else?
+  - **A:** Professional, concise, and strictly policy-grounded with citations.
+- **Q (q3):** What are the refusal boundaries for the assistant? For example, if a question is not supported by the HR documents, how should the assistant respond?
+  - **A:** Refuse any HR or non-HR question absent from the supplied documents.

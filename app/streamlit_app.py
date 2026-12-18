@@ -11,7 +11,12 @@ if str(ROOT_DIR) not in sys.path:
 
 import streamlit as st
 
-from app.ui_helpers import apply_custom_css, discover_available_agents, get_app_settings, get_repo
+from app.ui_helpers import (
+    apply_custom_css,
+    discover_available_agents,
+    get_app_settings,
+    get_repo,
+)
 from app.pages import (
     build_agent,
     chat,
@@ -46,19 +51,27 @@ with st.sidebar:
     st.caption("The Agent That Builds Agents")
     st.divider()
 
-    selected_page = st.radio("Navigation", list(PAGES.keys()), label_visibility="collapsed")
+    selected_page = st.radio(
+        "Navigation",
+        list(PAGES.keys()),
+        label_visibility="collapsed",
+    )
     st.divider()
 
     st.subheader("LLM Provider Settings")
     default_s = get_app_settings()
+    norm_prov = (
+        "openai_compatible"
+        if default_s.forgeai_provider.lower() in {"openai", "openai_compatible"}
+        else default_s.forgeai_provider.lower()
+    )
+    prov_choices = ["openai_compatible", "ollama", "mock"]
     prov = st.selectbox(
         "Provider",
-        ["ollama", "openai_compatible", "mock"],
-        index=["ollama", "openai_compatible", "mock"].index(
-            default_s.forgeai_provider if default_s.forgeai_provider in {"ollama", "openai_compatible", "mock"} else "ollama"
-        ),
+        prov_choices,
+        index=prov_choices.index(norm_prov) if norm_prov in prov_choices else 0,
         key="provider_override",
-        help="Use 'ollama' or 'openai_compatible' for real runs; 'mock' is strictly for offline testing.",
+        help="Use 'openai_compatible' or 'ollama' for real runs; 'mock' is strictly for offline testing.",
     )
     st.text_input("Agent Model", value=default_s.forgeai_model, key="model_override")
     st.text_input(
