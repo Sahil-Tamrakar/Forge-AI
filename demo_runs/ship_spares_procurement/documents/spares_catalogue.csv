@@ -1,0 +1,11 @@
+part_id,part_name,category,vessel_system,stock_qty,reorder_level,unit_price_usd,preferred_supplier,alt_supplier,lead_time_days
+SP-1001,Main Engine Fuel Injector Nozzle,Propulsion,Main Diesel Engine,18,6,420.0,Nordic Marine Spares AB,Pacific Marine Parts Pte Ltd,7
+SP-1002,Centrifugal Bilge Pump Impeller,Pumps,Bilge & Ballast,9,4,265.0,Pacific Marine Parts Pte Ltd,Nordic Marine Spares AB,5
+SP-1003,Turbocharger Bearing Kit,Propulsion,Turbocharger,3,4,1150.0,Nordic Marine Spares AB,Pacific Marine Parts Pte Ltd,10
+SP-1004,Hydraulic Steering Relief Valve,Hydraulics,Steering Gear,14,5,310.0,Nordic Marine Spares AB,Pacific Marine Parts Pte Ltd,6
+SP-1005,Plate Heat Exchanger Gasket Set,Cooling,Freshwater Cooling,25,8,145.0,Pacific Marine Parts Pte Ltd,Nordic Marine Spares AB,4
+SP-1006,Cylinder Liner O-Ring Pack,Propulsion,Main Diesel Engine,40,12,85.0,Pacific Marine Parts Pte Ltd,Nordic Marine Spares AB,3
+SP-1007,Auxiliary Generator AVR Module,Electrical,Aux Power Gen,2,3,890.0,Nordic Marine Spares AB,Pacific Marine Parts Pte Ltd,9
+SP-1008,Lube Oil Purifier Bowl Seal,Separation,Fuel & Lube Purifier,22,6,110.0,Pacific Marine Parts Pte Ltd,Nordic Marine Spares AB,4
+SP-1009,Sea Water Suction Strainer Basket,Piping,Sea Water Cooling,7,3,340.0,Nordic Marine Spares AB,Pacific Marine Parts Pte Ltd,8
+SP-1010,Exhaust Gas Temperature Thermocouple,Sensors,Main Diesel Engine,30,10,95.0,Pacific Marine Parts Pte Ltd,Nordic Marine Spares AB,3

@@ -1,0 +1,15 @@
+services:
+  forgeai:
+    build: .
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env.example
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - PYTHONPATH=/app/src
+    volumes:
+      - ./workspace:/app/workspace
+      - ./demo_runs:/app/demo_runs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

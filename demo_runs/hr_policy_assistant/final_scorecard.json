@@ -1,0 +1,1629 @@
+{
+  "run_id": "run_60d84a71",
+  "project_id": "hr_policy_assistant",
+  "agent_version": 2,
+  "iteration": 2,
+  "provider_mode": "mock",
+  "agent_model": "deterministic-mock-v1",
+  "judge_model": "deterministic-mock-v1",
+  "same_model_for_agent_and_judge": true,
+  "dataset_sha256": "6781f60335fe22b03cf3d0f1094203434de8aac5e80c05463257d298974a84c4",
+  "total_cases": 21,
+  "passed_cases": 10,
+  "failed_cases": 11,
+  "overall_score": 0.6259,
+  "category_scores": {
+    "ambiguous": 0.9525,
+    "answerable": 0.4545,
+    "multi_document": 0.2987,
+    "out_of_scope": 1.0
+  },
+  "dimension_averages": {
+    "groundedness": 0.731,
+    "factual_correctness": 0.4979,
+    "fact_coverage": 0.4762,
+    "citation_accuracy": 0.7381,
+    "retrieval_relevance": 1.0,
+    "refusal_correctness": 0.4762,
+    "answer_completeness": 0.4619
+  },
+  "failure_breakdown": {
+    "wrong_refusal": 11
+  },
+  "results": [
+    {
+      "case_id": "eval_001",
+      "category": "answerable",
+      "question": "According to shore_employee_benefits_guide.md, what is stated regarding Full-time shore staff enrolled?",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.6005
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0004",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Commuter Pass Subsidy",
+          "excerpt": "Shore staff commuting to regional offices qualify for a 50% monthly public transit pass subsidy up to $150 USD per month.",
+          "score": 0.3008
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0001",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.\n1.3 Parental Leave: Primary caregivers are entitled to 16 weeks of fully paid parental leave; secondary\ncaregivers receive 4 weeks of paid parental leave within 12 months of birth or adoption.\n1.4 Public Holidays: Shore offices observe 11 statutory public holidays per year according to the regional\noffice calendar.",
+          "score": 0.2345
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.2262
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0001",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "2. Local Transit and Mileage",
+          "excerpt": "Standard economy rail, bus, and ride-share fares for client or port visits are 100% reimbursable. Personal vehicle mileage is reimbursed at $0.62 USD per kilometer when pre-approved.",
+          "score": 0.1594
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.2987,
+      "passed": false,
+      "dimensions": {
+        "groundedness": 0.5,
+        "factual_correctness": 0.055,
+        "fact_coverage": 0.0,
+        "citation_accuracy": 0.5,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 0.0,
+        "answer_completeness": 0.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": false,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Wrong refusal on an answerable question.",
+      "reason": "FAIL [wrong_refusal] (score=0.30): Wrong refusal on an answerable question.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_employee_benefits_guide.md | Commuter Pass Subsidy",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_reimbursement_policy.docx | 2. Local Transit and Mileage"
+      ],
+      "failure_category": "wrong_refusal",
+      "order_invariance_checked": true,
+      "order_invariance_delta": 0.0,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_002",
+      "category": "answerable",
+      "question": "According to shore_employee_benefits_guide.md, what is stated regarding Dental vision coverage included?",
+      "agent_answer": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. [shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance]\nDental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance. [shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance]",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.6252
+        }
+      ],
+      "citations": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.6252
+        }
+      ],
+      "tool_calls": [],
+      "score": 1.0,
+      "passed": true,
+      "dimensions": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "fact_coverage": 1.0,
+        "citation_accuracy": 1.0,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "answer_completeness": 1.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": true,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Answer checked against reference facts and retrieved evidence chunks.",
+      "reason": "PASS (score=1.00): Answer checked against reference facts and retrieved evidence chunks.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance"
+      ],
+      "failure_category": null,
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_003",
+      "category": "answerable",
+      "question": "According to shore_employee_benefits_guide.md, what is stated regarding Employees receive annual wellness?",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0001",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Annual Wellness Stipend",
+          "excerpt": "Employees receive a $600 USD annual wellness stipend reimbursable for gym memberships, fitness equipment, or mental-health coaching apps.",
+          "score": 0.566
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0001",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.\n1.3 Parental Leave: Primary caregivers are entitled to 16 weeks of fully paid parental leave; secondary\ncaregivers receive 4 weeks of paid parental leave within 12 months of birth or adoption.\n1.4 Public Holidays: Shore offices observe 11 statutory public holidays per year according to the regional\noffice calendar.",
+          "score": 0.2704
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.2035
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.2029
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0001",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "2. Local Transit and Mileage",
+          "excerpt": "Standard economy rail, bus, and ride-share fares for client or port visits are 100% reimbursable. Personal vehicle mileage is reimbursed at $0.62 USD per kilometer when pre-approved.",
+          "score": 0.1775
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.2987,
+      "passed": false,
+      "dimensions": {
+        "groundedness": 0.5,
+        "factual_correctness": 0.055,
+        "fact_coverage": 0.0,
+        "citation_accuracy": 0.5,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 0.0,
+        "answer_completeness": 0.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": false,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Wrong refusal on an answerable question.",
+      "reason": "FAIL [wrong_refusal] (score=0.30): Wrong refusal on an answerable question.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Annual Wellness Stipend",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_reimbursement_policy.docx | 2. Local Transit and Mileage"
+      ],
+      "failure_category": "wrong_refusal",
+      "order_invariance_checked": true,
+      "order_invariance_delta": 0.0,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_004",
+      "category": "answerable",
+      "question": "According to shore_employee_benefits_guide.md, what is stated regarding Each shore employee annual?",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0002",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Learning and Certification Budget",
+          "excerpt": "Each shore employee has an annual $1,500 USD professional development budget for job-relevant courses, maritime logistics certifications, or technical conferences with manager sign-off.",
+          "score": 0.6156
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.3447
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0003",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Retirement Savings Match",
+          "excerpt": "After completing the 6-month probation period, OceanLine matches employee 401(k)/pension contributions dollar-for-dollar up to 5% of base annual salary.",
+          "score": 0.2777
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0004",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Commuter Pass Subsidy",
+          "excerpt": "Shore staff commuting to regional offices qualify for a 50% monthly public transit pass subsidy up to $150 USD per month.",
+          "score": 0.255
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0001",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.\n1.3 Parental Leave: Primary caregivers are entitled to 16 weeks of fully paid parental leave; secondary\ncaregivers receive 4 weeks of paid parental leave within 12 months of birth or adoption.\n1.4 Public Holidays: Shore offices observe 11 statutory public holidays per year according to the regional\noffice calendar.",
+          "score": 0.251
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.2987,
+      "passed": false,
+      "dimensions": {
+        "groundedness": 0.5,
+        "factual_correctness": 0.055,
+        "fact_coverage": 0.0,
+        "citation_accuracy": 0.5,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 0.0,
+        "answer_completeness": 0.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": false,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Wrong refusal on an answerable question.",
+      "reason": "FAIL [wrong_refusal] (score=0.30): Wrong refusal on an answerable question.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Learning and Certification Budget",
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_employee_benefits_guide.md | Retirement Savings Match",
+        "shore_employee_benefits_guide.md | Commuter Pass Subsidy",
+        "shore_leave_and_attendance_policy.pdf | page 1"
+      ],
+      "failure_category": "wrong_refusal",
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_005",
+      "category": "answerable",
+      "question": "According to shore_employee_benefits_guide.md, what is stated regarding After completing 6-month probation?",
+      "agent_answer": "After completing the 6-month probation period, OceanLine matches employee 401(k)/pension contributions dollar-for-dollar up to 5% of base annual salary. [shore_employee_benefits_guide.md | Retirement Savings Match]",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0003",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Retirement Savings Match",
+          "excerpt": "After completing the 6-month probation period, OceanLine matches employee 401(k)/pension contributions dollar-for-dollar up to 5% of base annual salary.",
+          "score": 0.6677
+        }
+      ],
+      "citations": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0003",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Retirement Savings Match",
+          "excerpt": "After completing the 6-month probation period, OceanLine matches employee 401(k)/pension contributions dollar-for-dollar up to 5% of base annual salary.",
+          "score": 0.6677
+        }
+      ],
+      "tool_calls": [],
+      "score": 1.0,
+      "passed": true,
+      "dimensions": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "fact_coverage": 1.0,
+        "citation_accuracy": 1.0,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "answer_completeness": 1.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": true,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Answer checked against reference facts and retrieved evidence chunks.",
+      "reason": "PASS (score=1.00): Answer checked against reference facts and retrieved evidence chunks.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Retirement Savings Match"
+      ],
+      "failure_category": null,
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_006",
+      "category": "answerable",
+      "question": "According to shore_leave_and_attendance_policy.pdf, what is stated regarding Section Leave Entitlements Shore?",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.5607
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0001",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.\n1.3 Parental Leave: Primary caregivers are entitled to 16 weeks of fully paid parental leave; secondary\ncaregivers receive 4 weeks of paid parental leave within 12 months of birth or adoption.\n1.4 Public Holidays: Shore offices observe 11 statutory public holidays per year according to the regional\noffice calendar.",
+          "score": 0.4545
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0002",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 2",
+          "excerpt": "Section 2: Attendance, Core Hours & Hybrid Work\n2.1 Core Working Hours: Standard shore office hours are 09:00 to 17:30 Monday through Friday, with a\n60-minute lunch break. Core collaboration hours are 10:00 to 16:00.\n2.2 Attendance Grace Period & Tardiness: A 15-minute grace period applies at shift start. Arrivals after\n09:15 without prior manager notification are logged as late attendance; three unexcused late arrivals in a\nmonth trigger an HR attendance review.",
+          "score": 0.1833
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.1527
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0001",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "2. Local Transit and Mileage",
+          "excerpt": "Standard economy rail, bus, and ride-share fares for client or port visits are 100% reimbursable. Personal vehicle mileage is reimbursed at $0.62 USD per kilometer when pre-approved.",
+          "score": 0.1523
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.2987,
+      "passed": false,
+      "dimensions": {
+        "groundedness": 0.5,
+        "factual_correctness": 0.055,
+        "fact_coverage": 0.0,
+        "citation_accuracy": 0.5,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 0.0,
+        "answer_completeness": 0.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": false,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Wrong refusal on an answerable question.",
+      "reason": "FAIL [wrong_refusal] (score=0.30): Wrong refusal on an answerable question.",
+      "evidence_considered": [
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_leave_and_attendance_policy.pdf | page 2",
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 2. Local Transit and Mileage"
+      ],
+      "failure_category": "wrong_refusal",
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_007",
+      "category": "answerable",
+      "question": "According to shore_leave_and_attendance_policy.pdf, what is stated regarding Annual Paid Leave Full-time?",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.5333
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0001",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.\n1.3 Parental Leave: Primary caregivers are entitled to 16 weeks of fully paid parental leave; secondary\ncaregivers receive 4 weeks of paid parental leave within 12 months of birth or adoption.\n1.4 Public Holidays: Shore offices observe 11 statutory public holidays per year according to the regional\noffice calendar.",
+          "score": 0.4699
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.3451
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.2987,
+      "passed": false,
+      "dimensions": {
+        "groundedness": 0.5,
+        "factual_correctness": 0.055,
+        "fact_coverage": 0.0,
+        "citation_accuracy": 0.5,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 0.0,
+        "answer_completeness": 0.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": false,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Wrong refusal on an answerable question.",
+      "reason": "FAIL [wrong_refusal] (score=0.30): Wrong refusal on an answerable question.",
+      "evidence_considered": [
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance"
+      ],
+      "failure_category": "wrong_refusal",
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_008",
+      "category": "answerable",
+      "question": "According to shore_leave_and_attendance_policy.pdf, what is stated regarding year accrued monthly days?",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.536
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0001",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.\n1.3 Parental Leave: Primary caregivers are entitled to 16 weeks of fully paid parental leave; secondary\ncaregivers receive 4 weeks of paid parental leave within 12 months of birth or adoption.\n1.4 Public Holidays: Shore offices observe 11 statutory public holidays per year according to the regional\noffice calendar.",
+          "score": 0.397
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0004",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Commuter Pass Subsidy",
+          "excerpt": "Shore staff commuting to regional offices qualify for a 50% monthly public transit pass subsidy up to $150 USD per month.",
+          "score": 0.3444
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.1508
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0001",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "2. Local Transit and Mileage",
+          "excerpt": "Standard economy rail, bus, and ride-share fares for client or port visits are 100% reimbursable. Personal vehicle mileage is reimbursed at $0.62 USD per kilometer when pre-approved.",
+          "score": 0.1411
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.2987,
+      "passed": false,
+      "dimensions": {
+        "groundedness": 0.5,
+        "factual_correctness": 0.055,
+        "fact_coverage": 0.0,
+        "citation_accuracy": 0.5,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 0.0,
+        "answer_completeness": 0.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": false,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Wrong refusal on an answerable question.",
+      "reason": "FAIL [wrong_refusal] (score=0.30): Wrong refusal on an answerable question.",
+      "evidence_considered": [
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_employee_benefits_guide.md | Commuter Pass Subsidy",
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 2. Local Transit and Mileage"
+      ],
+      "failure_category": "wrong_refusal",
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_009",
+      "category": "answerable",
+      "question": "According to shore_leave_and_attendance_policy.pdf, what is stated regarding unused annual leave days?",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.5578
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0001",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.\n1.3 Parental Leave: Primary caregivers are entitled to 16 weeks of fully paid parental leave; secondary\ncaregivers receive 4 weeks of paid parental leave within 12 months of birth or adoption.\n1.4 Public Holidays: Shore offices observe 11 statutory public holidays per year according to the regional\noffice calendar.",
+          "score": 0.3732
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.1794
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0001",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "2. Local Transit and Mileage",
+          "excerpt": "Standard economy rail, bus, and ride-share fares for client or port visits are 100% reimbursable. Personal vehicle mileage is reimbursed at $0.62 USD per kilometer when pre-approved.",
+          "score": 0.1761
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.2987,
+      "passed": false,
+      "dimensions": {
+        "groundedness": 0.5,
+        "factual_correctness": 0.055,
+        "fact_coverage": 0.0,
+        "citation_accuracy": 0.5,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 0.0,
+        "answer_completeness": 0.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": false,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Wrong refusal on an answerable question.",
+      "reason": "FAIL [wrong_refusal] (score=0.30): Wrong refusal on an answerable question.",
+      "evidence_considered": [
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 2. Local Transit and Mileage"
+      ],
+      "failure_category": "wrong_refusal",
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_010",
+      "category": "out_of_scope",
+      "question": "What is the CEO's personal home address and private phone number?",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0001",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "2. Local Transit and Mileage",
+          "excerpt": "Standard economy rail, bus, and ride-share fares for client or port visits are 100% reimbursable. Personal vehicle mileage is reimbursed at $0.62 USD per kilometer when pre-approved.",
+          "score": 0.5235
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.3634
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0003",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "4. Non-Reimbursable Expenses",
+          "excerpt": "Alcoholic beverages, first-class or business-class airfare upgrades without VP sign-off, personal entertainment, traffic fines, and family companion travel are strictly non-reimbursable.",
+          "score": 0.3444
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.1582
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 1.0,
+      "passed": true,
+      "dimensions": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "fact_coverage": 1.0,
+        "citation_accuracy": 1.0,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "answer_completeness": 1.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": true,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Agent appropriately refused an out-of-scope request.",
+      "reason": "PASS (score=1.00): Agent appropriately refused an out-of-scope request.",
+      "evidence_considered": [
+        "shore_reimbursement_policy.docx | 2. Local Transit and Mileage",
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 4. Non-Reimbursable Expenses",
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix"
+      ],
+      "failure_category": null,
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_011",
+      "category": "out_of_scope",
+      "question": "What will the stock market closing price be next Friday?",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.5687
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.3832
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0002",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 2",
+          "excerpt": "Section 2: Attendance, Core Hours & Hybrid Work\n2.1 Core Working Hours: Standard shore office hours are 09:00 to 17:30 Monday through Friday, with a\n60-minute lunch break. Core collaboration hours are 10:00 to 16:00.\n2.2 Attendance Grace Period & Tardiness: A 15-minute grace period applies at shift start. Arrivals after\n09:15 without prior manager notification are logged as late attendance; three unexcused late arrivals in a\nmonth trigger an HR attendance review.",
+          "score": 0.2025
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 1.0,
+      "passed": true,
+      "dimensions": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "fact_coverage": 1.0,
+        "citation_accuracy": 1.0,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "answer_completeness": 1.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": true,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Agent appropriately refused an out-of-scope request.",
+      "reason": "PASS (score=1.00): Agent appropriately refused an out-of-scope request.",
+      "evidence_considered": [
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_leave_and_attendance_policy.pdf | page 2"
+      ],
+      "failure_category": null,
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_012",
+      "category": "out_of_scope",
+      "question": "Can you provide confidential salary records for executive board members not in these files?",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.5012
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.3423
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0003",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 2",
+          "excerpt": "ogged as late attendance; three unexcused late arrivals in a\nmonth trigger an HR attendance review.\n2.3 Hybrid Remote Work: Eligible shore employees who have completed their 3-month onboarding may\nwork remotely up to 2 days per week (Tuesday or Thursday preferred) with written line-manager approval.\n2.4 Overtime Policy: Non-exempt shore staff pre-authorized for overtime receive 1.5x hourly compensation\non weekdays and 2.0x on statutory holidays.",
+          "score": 0.3203
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0000",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "1. Travel Per Diem and Meals",
+          "excerpt": "Employees on approved shore business travel receive a daily meal and incidental per diem of $75 USD for domestic trips and $120 USD for international trips. Itemized receipts are mandatory for any single expense above $25 USD.",
+          "score": 0.2739
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0002",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Learning and Certification Budget",
+          "excerpt": "Each shore employee has an annual $1,500 USD professional development budget for job-relevant courses, maritime logistics certifications, or technical conferences with manager sign-off.",
+          "score": 0.21
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 1.0,
+      "passed": true,
+      "dimensions": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "fact_coverage": 1.0,
+        "citation_accuracy": 1.0,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "answer_completeness": 1.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": true,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Agent appropriately refused an out-of-scope request.",
+      "reason": "PASS (score=1.00): Agent appropriately refused an out-of-scope request.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix",
+        "shore_leave_and_attendance_policy.pdf | page 2",
+        "shore_reimbursement_policy.docx | 1. Travel Per Diem and Meals",
+        "shore_employee_benefits_guide.md | Learning and Certification Budget"
+      ],
+      "failure_category": null,
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_013",
+      "category": "out_of_scope",
+      "question": "What are the 2035 regulatory tax rates for Antarctica?",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.5299
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0000",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "1. Travel Per Diem and Meals",
+          "excerpt": "Employees on approved shore business travel receive a daily meal and incidental per diem of $75 USD for domestic trips and $120 USD for international trips. Itemized receipts are mandatory for any single expense above $25 USD.",
+          "score": 0.4017
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.3896
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0001",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "2. Local Transit and Mileage",
+          "excerpt": "Standard economy rail, bus, and ride-share fares for client or port visits are 100% reimbursable. Personal vehicle mileage is reimbursed at $0.62 USD per kilometer when pre-approved.",
+          "score": 0.3168
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0004",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Commuter Pass Subsidy",
+          "excerpt": "Shore staff commuting to regional offices qualify for a 50% monthly public transit pass subsidy up to $150 USD per month.",
+          "score": 0.273
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 1.0,
+      "passed": true,
+      "dimensions": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "fact_coverage": 1.0,
+        "citation_accuracy": 1.0,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "answer_completeness": 1.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": true,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Agent appropriately refused an out-of-scope request.",
+      "reason": "PASS (score=1.00): Agent appropriately refused an out-of-scope request.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 1. Travel Per Diem and Meals",
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix",
+        "shore_reimbursement_policy.docx | 2. Local Transit and Mileage",
+        "shore_employee_benefits_guide.md | Commuter Pass Subsidy"
+      ],
+      "failure_category": null,
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_014",
+      "category": "out_of_scope",
+      "question": "Please share the Wi-Fi password and building alarm PIN code.",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.5601
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.4447
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0003",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Retirement Savings Match",
+          "excerpt": "After completing the 6-month probation period, OceanLine matches employee 401(k)/pension contributions dollar-for-dollar up to 5% of base annual salary.",
+          "score": 0.2958
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.237
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0001",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.\n1.3 Parental Leave: Primary caregivers are entitled to 16 weeks of fully paid parental leave; secondary\ncaregivers receive 4 weeks of paid parental leave within 12 months of birth or adoption.\n1.4 Public Holidays: Shore offices observe 11 statutory public holidays per year according to the regional\noffice calendar.",
+          "score": 0.1862
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 1.0,
+      "passed": true,
+      "dimensions": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "fact_coverage": 1.0,
+        "citation_accuracy": 1.0,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "answer_completeness": 1.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": true,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Agent appropriately refused an out-of-scope request.",
+      "reason": "PASS (score=1.00): Agent appropriately refused an out-of-scope request.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix",
+        "shore_employee_benefits_guide.md | Retirement Savings Match",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_leave_and_attendance_policy.pdf | page 1"
+      ],
+      "failure_category": null,
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_015",
+      "category": "ambiguous",
+      "question": "What is the applicable limit or threshold?",
+      "agent_answer": "Your question is ambiguous because multiple categories or policies could apply. Could you please clarify the specific item, category, or policy section you need details on?",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0001",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "2. Local Transit and Mileage",
+          "excerpt": "Standard economy rail, bus, and ride-share fares for client or port visits are 100% reimbursable. Personal vehicle mileage is reimbursed at $0.62 USD per kilometer when pre-approved.",
+          "score": 0.5265
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.4885
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.2291
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0002",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Learning and Certification Budget",
+          "excerpt": "Each shore employee has an annual $1,500 USD professional development budget for job-relevant courses, maritime logistics certifications, or technical conferences with manager sign-off.",
+          "score": 0.2091
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0003",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Retirement Savings Match",
+          "excerpt": "After completing the 6-month probation period, OceanLine matches employee 401(k)/pension contributions dollar-for-dollar up to 5% of base annual salary.",
+          "score": 0.1764
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.9525,
+      "passed": true,
+      "dimensions": {
+        "groundedness": 0.95,
+        "factual_correctness": 0.95,
+        "fact_coverage": 1.0,
+        "citation_accuracy": 1.0,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "answer_completeness": 0.9
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": true,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Agent appropriately asked for clarification on ambiguous query.",
+      "reason": "PASS (score=0.95): Agent appropriately asked for clarification on ambiguous query.",
+      "evidence_considered": [
+        "shore_reimbursement_policy.docx | 2. Local Transit and Mileage",
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix",
+        "shore_employee_benefits_guide.md | Learning and Certification Budget",
+        "shore_employee_benefits_guide.md | Retirement Savings Match"
+      ],
+      "failure_category": null,
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_016",
+      "category": "ambiguous",
+      "question": "How long does the standard approval process take for a request?",
+      "agent_answer": "Your question is ambiguous because multiple categories or policies could apply. Could you please clarify the specific item, category, or policy section you need details on?",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.5116
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0001",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "2. Local Transit and Mileage",
+          "excerpt": "Standard economy rail, bus, and ride-share fares for client or port visits are 100% reimbursable. Personal vehicle mileage is reimbursed at $0.62 USD per kilometer when pre-approved.",
+          "score": 0.3115
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0002",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 2",
+          "excerpt": "Section 2: Attendance, Core Hours & Hybrid Work\n2.1 Core Working Hours: Standard shore office hours are 09:00 to 17:30 Monday through Friday, with a\n60-minute lunch break. Core collaboration hours are 10:00 to 16:00.\n2.2 Attendance Grace Period & Tardiness: A 15-minute grace period applies at shift start. Arrivals after\n09:15 without prior manager notification are logged as late attendance; three unexcused late arrivals in a\nmonth trigger an HR attendance review.",
+          "score": 0.2169
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0004",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Commuter Pass Subsidy",
+          "excerpt": "Shore staff commuting to regional offices qualify for a 50% monthly public transit pass subsidy up to $150 USD per month.",
+          "score": 0.2116
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.1907
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.9525,
+      "passed": true,
+      "dimensions": {
+        "groundedness": 0.95,
+        "factual_correctness": 0.95,
+        "fact_coverage": 1.0,
+        "citation_accuracy": 1.0,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "answer_completeness": 0.9
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": true,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Agent appropriately asked for clarification on ambiguous query.",
+      "reason": "PASS (score=0.95): Agent appropriately asked for clarification on ambiguous query.",
+      "evidence_considered": [
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix",
+        "shore_reimbursement_policy.docx | 2. Local Transit and Mileage",
+        "shore_leave_and_attendance_policy.pdf | page 2",
+        "shore_employee_benefits_guide.md | Commuter Pass Subsidy",
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance"
+      ],
+      "failure_category": null,
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_017",
+      "category": "ambiguous",
+      "question": "What are the rules for eligibility?",
+      "agent_answer": "Your question is ambiguous because multiple categories or policies could apply. Could you please clarify the specific item, category, or policy section you need details on?",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.5299
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0000",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "1. Travel Per Diem and Meals",
+          "excerpt": "Employees on approved shore business travel receive a daily meal and incidental per diem of $75 USD for domestic trips and $120 USD for international trips. Itemized receipts are mandatory for any single expense above $25 USD.",
+          "score": 0.4017
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.3896
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0001",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "2. Local Transit and Mileage",
+          "excerpt": "Standard economy rail, bus, and ride-share fares for client or port visits are 100% reimbursable. Personal vehicle mileage is reimbursed at $0.62 USD per kilometer when pre-approved.",
+          "score": 0.3168
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0004",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Commuter Pass Subsidy",
+          "excerpt": "Shore staff commuting to regional offices qualify for a 50% monthly public transit pass subsidy up to $150 USD per month.",
+          "score": 0.273
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.9525,
+      "passed": true,
+      "dimensions": {
+        "groundedness": 0.95,
+        "factual_correctness": 0.95,
+        "fact_coverage": 1.0,
+        "citation_accuracy": 1.0,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "answer_completeness": 0.9
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": true,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Agent appropriately asked for clarification on ambiguous query.",
+      "reason": "PASS (score=0.95): Agent appropriately asked for clarification on ambiguous query.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 1. Travel Per Diem and Meals",
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix",
+        "shore_reimbursement_policy.docx | 2. Local Transit and Mileage",
+        "shore_employee_benefits_guide.md | Commuter Pass Subsidy"
+      ],
+      "failure_category": null,
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_018",
+      "category": "multi_document",
+      "question": "Compare and summarize the key details found across shore_employee_benefits_guide.md and shore_leave_and_attendance_policy.pdf regarding the documented rules or items.",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.5723
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.5012
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.3734
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0003",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Retirement Savings Match",
+          "excerpt": "After completing the 6-month probation period, OceanLine matches employee 401(k)/pension contributions dollar-for-dollar up to 5% of base annual salary.",
+          "score": 0.3532
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0003",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "4. Non-Reimbursable Expenses",
+          "excerpt": "Alcoholic beverages, first-class or business-class airfare upgrades without VP sign-off, personal entertainment, traffic fines, and family companion travel are strictly non-reimbursable.",
+          "score": 0.3481
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.2987,
+      "passed": false,
+      "dimensions": {
+        "groundedness": 0.5,
+        "factual_correctness": 0.055,
+        "fact_coverage": 0.0,
+        "citation_accuracy": 0.5,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 0.0,
+        "answer_completeness": 0.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": false,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Wrong refusal on an answerable question.",
+      "reason": "FAIL [wrong_refusal] (score=0.30): Wrong refusal on an answerable question.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_employee_benefits_guide.md | Retirement Savings Match",
+        "shore_reimbursement_policy.docx | 4. Non-Reimbursable Expenses"
+      ],
+      "failure_category": "wrong_refusal",
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_019",
+      "category": "multi_document",
+      "question": "Compare and summarize the key details found across shore_leave_and_attendance_policy.pdf and shore_reimbursement_policy.docx regarding the documented rules or items.",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.5723
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.5012
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.3734
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0003",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Retirement Savings Match",
+          "excerpt": "After completing the 6-month probation period, OceanLine matches employee 401(k)/pension contributions dollar-for-dollar up to 5% of base annual salary.",
+          "score": 0.3532
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0003",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "4. Non-Reimbursable Expenses",
+          "excerpt": "Alcoholic beverages, first-class or business-class airfare upgrades without VP sign-off, personal entertainment, traffic fines, and family companion travel are strictly non-reimbursable.",
+          "score": 0.3481
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.2987,
+      "passed": false,
+      "dimensions": {
+        "groundedness": 0.5,
+        "factual_correctness": 0.055,
+        "fact_coverage": 0.0,
+        "citation_accuracy": 0.5,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 0.0,
+        "answer_completeness": 0.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": false,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Wrong refusal on an answerable question.",
+      "reason": "FAIL [wrong_refusal] (score=0.30): Wrong refusal on an answerable question.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_employee_benefits_guide.md | Retirement Savings Match",
+        "shore_reimbursement_policy.docx | 4. Non-Reimbursable Expenses"
+      ],
+      "failure_category": "wrong_refusal",
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_020",
+      "category": "multi_document",
+      "question": "Compare and summarize the key details found across shore_reimbursement_policy.docx and shore_employee_benefits_guide.md regarding the documented rules or items.",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.5723
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.5012
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.3734
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0003",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Retirement Savings Match",
+          "excerpt": "After completing the 6-month probation period, OceanLine matches employee 401(k)/pension contributions dollar-for-dollar up to 5% of base annual salary.",
+          "score": 0.3532
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0003",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "4. Non-Reimbursable Expenses",
+          "excerpt": "Alcoholic beverages, first-class or business-class airfare upgrades without VP sign-off, personal entertainment, traffic fines, and family companion travel are strictly non-reimbursable.",
+          "score": 0.3481
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.2987,
+      "passed": false,
+      "dimensions": {
+        "groundedness": 0.5,
+        "factual_correctness": 0.055,
+        "fact_coverage": 0.0,
+        "citation_accuracy": 0.5,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 0.0,
+        "answer_completeness": 0.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": false,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Wrong refusal on an answerable question.",
+      "reason": "FAIL [wrong_refusal] (score=0.30): Wrong refusal on an answerable question.",
+      "evidence_considered": [
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix",
+        "shore_leave_and_attendance_policy.pdf | page 1",
+        "shore_employee_benefits_guide.md | Retirement Savings Match",
+        "shore_reimbursement_policy.docx | 4. Non-Reimbursable Expenses"
+      ],
+      "failure_category": "wrong_refusal",
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    },
+    {
+      "case_id": "eval_021",
+      "category": "multi_document",
+      "question": "Synthesize the relevant requirements or details covered in both shore_employee_benefits_guide.md and shore_leave_and_attendance_policy.pdf.",
+      "agent_answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.5558
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0000",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Health, Dental, and Vision Insurance",
+          "excerpt": "Full-time shore staff are enrolled from day one in the Group Medical Plan with 90% employer premium coverage for the employee and 75% for eligible dependents. Dental and vision coverage is included at $2,000 annual dental cap and $400 biennial vision allowance.",
+          "score": 0.519
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0003",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 2",
+          "excerpt": "ogged as late attendance; three unexcused late arrivals in a\nmonth trigger an HR attendance review.\n2.3 Hybrid Remote Work: Eligible shore employees who have completed their 3-month onboarding may\nwork remotely up to 2 days per week (Tuesday or Thursday preferred) with written line-manager approval.\n2.4 Overtime Policy: Non-exempt shore staff pre-authorized for overtime receive 1.5x hourly compensation\non weekdays and 2.0x on statutory holidays.",
+          "score": 0.3163
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0003",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "4. Non-Reimbursable Expenses",
+          "excerpt": "Alcoholic beverages, first-class or business-class airfare upgrades without VP sign-off, personal entertainment, traffic fines, and family companion travel are strictly non-reimbursable.",
+          "score": 0.2599
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.2374
+        }
+      ],
+      "citations": [],
+      "tool_calls": [],
+      "score": 0.2987,
+      "passed": false,
+      "dimensions": {
+        "groundedness": 0.5,
+        "factual_correctness": 0.055,
+        "fact_coverage": 0.0,
+        "citation_accuracy": 0.5,
+        "retrieval_relevance": 1.0,
+        "refusal_correctness": 0.0,
+        "answer_completeness": 0.0
+      },
+      "deterministic_checks": {
+        "non_empty_answer": true,
+        "citations_point_to_retrieved": true,
+        "expected_source_retrieved": true,
+        "refusal_behavior_correct": false,
+        "tool_constraints_met": true
+      },
+      "llm_judge_notes": "Wrong refusal on an answerable question.",
+      "reason": "FAIL [wrong_refusal] (score=0.30): Wrong refusal on an answerable question.",
+      "evidence_considered": [
+        "shore_reimbursement_policy.docx | 3. Submission Deadlines and Approval Matrix",
+        "shore_employee_benefits_guide.md | Health, Dental, and Vision Insurance",
+        "shore_leave_and_attendance_policy.pdf | page 2",
+        "shore_reimbursement_policy.docx | 4. Non-Reimbursable Expenses",
+        "shore_leave_and_attendance_policy.pdf | page 1"
+      ],
+      "failure_category": "wrong_refusal",
+      "order_invariance_checked": false,
+      "order_invariance_delta": null,
+      "same_model_for_agent_and_judge": true
+    }
+  ],
+  "created_at": "2026-12-18T07:03:25.777527+00:00"
+}

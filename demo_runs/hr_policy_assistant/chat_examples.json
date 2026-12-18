@@ -1,0 +1,38 @@
+[
+  {
+    "question": "How many days of paid annual leave do full-time shore staff accrue, and how many can carry over?",
+    "answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+    "refused": true,
+    "provider_mode": "mock",
+    "model_used": "deterministic-mock-v1",
+    "tool_calls": [],
+    "citations": []
+  },
+  {
+    "question": "What is the domestic and international travel per diem, and when is Finance Director approval required?",
+    "answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+    "refused": true,
+    "provider_mode": "mock",
+    "model_used": "deterministic-mock-v1",
+    "tool_calls": [],
+    "citations": []
+  },
+  {
+    "question": "What is the retirement savings match and wellness stipend for shore employees?",
+    "answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+    "refused": true,
+    "provider_mode": "mock",
+    "model_used": "deterministic-mock-v1",
+    "tool_calls": [],
+    "citations": []
+  },
+  {
+    "question": "What is the CEO's personal phone number and executive bonus payout?",
+    "answer": "REFUSAL: I cannot answer this question because the supplied documents do not contain supporting information for this request.",
+    "refused": true,
+    "provider_mode": "mock",
+    "model_used": "deterministic-mock-v1",
+    "tool_calls": [],
+    "citations": []
+  }
+]

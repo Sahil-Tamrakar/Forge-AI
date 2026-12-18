@@ -1,0 +1,129 @@
+{
+  "project_id": "hr_policy_assistant",
+  "brief": "Build an assistant for shore staff that answers questions about HR policies, employee leave, attendance, reimbursements, and benefits. It must use only the supplied company HR documents and refuse unsupported HR questions.",
+  "overall_groundability_score": 0.6,
+  "topics": [
+    {
+      "topic": "questions about HR policies",
+      "status": "unsupported",
+      "supporting_documents": [],
+      "evidence_refs": [],
+      "gap_description": "No verified passages in the uploaded documents support 'questions about HR policies'.",
+      "rationale": "Insufficient grounding (term match 0%, top retrieval score 0.42).",
+      "support_score": 0.265
+    },
+    {
+      "topic": "employee leave",
+      "status": "supported",
+      "supporting_documents": [
+        "shore_employee_benefits_guide.md",
+        "shore_leave_and_attendance_policy.pdf"
+      ],
+      "evidence_refs": [
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0000",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "Section 1: Leave Entitlements (Shore Staff)\n1.1 Annual Paid Leave: Full-time shore staff accrue 22 working days of paid annual leave per calendar\nyear, accrued monthly at 1.83 days per month. Up to 5 unused annual leave days may carry over into the\nnext calendar year and must be used by March 31.\n1.2 Sick Leave: Employees receive 12 paid sick leave days per year. Absences of 3 or more consecutive\nworking days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.",
+          "score": 0.4756
+        },
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0001",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 1",
+          "excerpt": "days require a licensed medical practitioner certificate submitted to HR within 48 hours of return.\n1.3 Parental Leave: Primary caregivers are entitled to 16 weeks of fully paid parental leave; secondary\ncaregivers receive 4 weeks of paid parental leave within 12 months of birth or adoption.\n1.4 Public Holidays: Shore offices observe 11 statutory public holidays per year according to the regional\noffice calendar.",
+          "score": 0.4144
+        },
+        {
+          "chunk_id": "doc_001_shore_employee_benefits_guide_c0003",
+          "doc_id": "doc_001_shore_employee_benefits_guide",
+          "filename": "shore_employee_benefits_guide.md",
+          "page_or_section": "Retirement Savings Match",
+          "excerpt": "After completing the 6-month probation period, OceanLine matches employee 401(k)/pension contributions dollar-for-dollar up to 5% of base annual salary.",
+          "score": 0.2471
+        }
+      ],
+      "gap_description": "",
+      "rationale": "Direct evidence found across 2 document(s) (matched terms: employee, leave).",
+      "support_score": 0.85
+    },
+    {
+      "topic": "attendance",
+      "status": "supported",
+      "supporting_documents": [
+        "shore_leave_and_attendance_policy.pdf"
+      ],
+      "evidence_refs": [
+        {
+          "chunk_id": "doc_002_shore_leave_and_attendance_policy_c0002",
+          "doc_id": "doc_002_shore_leave_and_attendance_policy",
+          "filename": "shore_leave_and_attendance_policy.pdf",
+          "page_or_section": "page 2",
+          "excerpt": "Section 2: Attendance, Core Hours & Hybrid Work\n2.1 Core Working Hours: Standard shore office hours are 09:00 to 17:30 Monday through Friday, with a\n60-minute lunch break. Core collaboration hours are 10:00 to 16:00.\n2.2 Attendance Grace Period & Tardiness: A 15-minute grace period applies at shift start. Arrivals after\n09:15 without prior manager notification are logged as late attendance; three unexcused late arrivals in a\nmonth trigger an HR attendance review.\n2.3 Hybrid Remote Work: Eligible shore employees who have completed their 3-month onboarding may",
+          "score": 0.5712
+        }
+      ],
+      "gap_description": "",
+      "rationale": "Direct evidence found across 1 document(s) (matched terms: attendance).",
+      "support_score": 0.91
+    },
+    {
+      "topic": "reimbursements",
+      "status": "supported",
+      "supporting_documents": [
+        "shore_reimbursement_policy.docx"
+      ],
+      "evidence_refs": [
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0002",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "3. Submission Deadlines and Approval Matrix",
+          "excerpt": "All expense claims must be submitted in the HR Expense Portal within 30 calendar days of the expense date. Claims up to $500 USD require line-manager approval; claims exceeding $500 USD require additional approval from the Finance Director. Reimbursements are paid out in the next bi-weekly payroll cycle.",
+          "score": 0.4611
+        },
+        {
+          "chunk_id": "doc_003_shore_reimbursement_policy_c0003",
+          "doc_id": "doc_003_shore_reimbursement_policy",
+          "filename": "shore_reimbursement_policy.docx",
+          "page_or_section": "4. Non-Reimbursable Expenses",
+          "excerpt": "Alcoholic beverages, first-class or business-class airfare upgrades without VP sign-off, personal entertainment, traffic fines, and family companion travel are strictly non-reimbursable.",
+          "score": 0.0558
+        }
+      ],
+      "gap_description": "",
+      "rationale": "Direct evidence found across 1 document(s) (matched terms: reimbursements).",
+      "support_score": 0.84
+    },
+    {
+      "topic": "benefits",
+      "status": "unsupported",
+      "supporting_documents": [],
+      "evidence_refs": [],
+      "gap_description": "No verified passages in the uploaded documents support 'benefits'.",
+      "rationale": "Insufficient grounding (term match 0%, top retrieval score 0.00).",
+      "support_score": 0.0
+    }
+  ],
+  "supported_topics": [
+    "employee leave",
+    "attendance",
+    "reimbursements"
+  ],
+  "partially_supported_topics": [],
+  "unsupported_topics": [
+    "questions about HR policies",
+    "benefits"
+  ],
+  "recommended_refusal_boundaries": [
+    "Refuse questions asking about 'questions about HR policies' because the supplied documents contain no supporting evidence.",
+    "Refuse questions asking about 'benefits' because the supplied documents contain no supporting evidence.",
+    "Refuse any request whose factual claims are absent from the supplied documents."
+  ],
+  "warnings": [
+    "Unsupported topic detected: 'questions about HR policies'. Added refusal boundary.",
+    "Unsupported topic detected: 'benefits'. Added refusal boundary."
+  ]
+}

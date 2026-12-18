@@ -1,0 +1,36 @@
+{
+  "project_id": "hr_policy_assistant",
+  "run_id": "run_60d84a71",
+  "provider_mode": "mock",
+  "agent_model": "deterministic-mock-v1",
+  "judge_model": "deterministic-mock-v1",
+  "same_model_for_agent_and_judge": true,
+  "embedding_backend": "tfidf_svd_offline",
+  "dataset_sha256": "6781f60335fe22b03cf3d0f1094203434de8aac5e80c05463257d298974a84c4",
+  "total_cases": 21,
+  "total_iterations": 3,
+  "baseline_score": 0.6079,
+  "final_score": 0.6259,
+  "score_improvement": 0.018,
+  "reproduce_command": "python scripts/run_demos.py --provider ollama --model llama3.1:8b --judge-model qwen2.5:7b",
+  "artifacts": {
+    "requirements_json": "requirements.json",
+    "requirements_md": "requirements.md",
+    "groundability_report": "groundability_report.json",
+    "agent_definition": "agent_definition.json",
+    "evaluation_dataset": "evaluation_dataset.jsonl",
+    "evaluation_generation_metadata": "evaluation_generation_metadata.json",
+    "iteration_logs": "iteration_logs.jsonl",
+    "baseline_scorecard": "baseline_scorecard.json",
+    "final_scorecard": "final_scorecard.json",
+    "final_report_md": "final_report.md",
+    "final_report_json": "final_report.json",
+    "run_manifest": "run_manifest.json"
+  },
+  "metadata": {
+    "stopped_reason": "hard_limit_3_iterations_reached",
+    "dataset_sha256_verified": true,
+    "best_agent_version": 2
+  },
+  "created_at": "2026-12-18T07:03:26.088574+00:00"
+}
